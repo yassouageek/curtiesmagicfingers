@@ -1,0 +1,3524 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Curties Magic Fingers · Colombe Kouadio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --rose: #e8627a;
+        --rose-dark: #c44e6a;
+        --rose-light: #fde8ee;
+        --rose-deep: #a33c5a;
+        --rose-mid: #f07880;
+
+        --bg: #ffffff;
+        --bg2: #f7f2f4;
+        --bg3: #ede0e6;
+        --card: #ffffff;
+        --black: #1a1a1a;
+        --gray: #4a4a4a;
+        --border: #d9b8c4;
+        --text: #1a1a1a;
+        --text2: #4a4a4a;
+        --nav-bg: #ffffff;
+        --shadow: rgba(0, 0, 0, 0.08);
+        --footer-bg: #111111;
+        --footer-text: #999999;
+        --stats-bg: #1a1a1a;
+      }
+
+      [data-theme="dark"] {
+        --rose: #f07880;
+        --rose-dark: #d4615a;
+        --rose-light: #1f0812;
+        --rose-deep: #f595a0;
+        --rose-mid: #f08090;
+
+        --bg: #0f0f0f;
+        --bg2: #1a1a1a;
+        --bg3: #222222;
+        --card: #1e1e1e;
+        --black: #f0f0f0;
+        --gray: #aaaaaa;
+        --border: #3a2030;
+        --text: #f0f0f0;
+        --text2: #aaaaaa;
+        --nav-bg: #0f0f0f;
+        --shadow: rgba(0, 0, 0, 0.4);
+        --footer-bg: #050505;
+        --footer-text: #666666;
+        --stats-bg: #050505;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        overflow-x: hidden;
+        transition:
+          background 0.3s,
+          color 0.3s;
+      }
+
+      /* ─── NAVBAR ─── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        background: var(--nav-bg);
+        border-bottom: 1px solid var(--border);
+        height: 70px;
+        display: flex;
+        align-items: center;
+        transition:
+          background 0.3s,
+          border-color 0.3s,
+          transform 0.3s;
+      }
+
+      .nav-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .nav-logo {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+      .nav-logo span:first-child {
+        font-family: "Playfair Display", serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .nav-logo span:last-child {
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--rose);
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text2);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--rose);
+      }
+
+      .nav-cta {
+        background: var(--rose) !important;
+        color: #fff !important;
+        padding: 9px 20px;
+        border-radius: 50px;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        transition:
+          background 0.2s,
+          transform 0.2s !important;
+      }
+      .nav-cta:hover {
+        background: var(--rose-dark) !important;
+        transform: translateY(-1px) !important;
+      }
+
+      .theme-toggle {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border);
+        background: var(--bg2);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.3s,
+          border-color 0.3s;
+        flex-shrink: 0;
+      }
+      .theme-toggle:hover {
+        background: var(--rose-light);
+        border-color: var(--rose);
+      }
+      .icon-sun,
+      .icon-moon {
+        display: none;
+      }
+      [data-theme="light"] .icon-sun {
+        display: block;
+      }
+      [data-theme="dark"] .icon-moon {
+        display: block;
+      }
+
+      .burger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 4px;
+      }
+      .burger span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--text);
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+
+      .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--nav-bg);
+        border-bottom: 1px solid var(--border);
+        z-index: 999;
+        padding: 20px 24px 28px;
+        flex-direction: column;
+        gap: 16px;
+        transition: background 0.3s;
+      }
+      .mobile-menu.open {
+        display: flex;
+      }
+      .mobile-menu a {
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--text2);
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 14px;
+      }
+      .mobile-menu a:last-of-type {
+        border-bottom: none;
+      }
+      .mobile-cta {
+        text-align: center;
+        background: var(--rose) !important;
+        color: #fff !important;
+        padding: 13px !important;
+        border-radius: 50px !important;
+        border: none !important;
+      }
+
+      /* ─── HERO ─── */
+      .hero {
+        padding-top: 70px;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, #1a000a 0%, #0f0f0f 60%, #18000a 100%);
+        position: relative;
+        overflow: hidden;
+      }
+      .hero h1 { color: #fff !important; }
+      .hero h1 em { color: var(--rose-mid) !important; }
+      .hero > .hero-inner > div > p { color: rgba(255,255,255,0.7) !important; }
+      .hero-trust-text { color: rgba(255,255,255,0.6) !important; }
+      .hero-badge {
+        background: rgba(220,80,100,0.25) !important;
+        border-color: rgba(220,80,100,0.4) !important;
+        color: #f595a0 !important;
+      }
+      .hero .btn-secondary {
+        border-color: rgba(255,255,255,0.3) !important;
+        color: #fff !important;
+      }
+      .hero .btn-secondary:hover {
+        border-color: var(--rose) !important;
+        color: var(--rose-mid) !important;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .hero-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 60px 24px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--rose-light);
+        border: 1px solid var(--border);
+        border-radius: 50px;
+        padding: 7px 18px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--rose);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+      }
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(36px, 5vw, 62px);
+        line-height: 1.1;
+        color: var(--text);
+        margin-bottom: 20px;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--rose);
+      }
+      .hero p {
+        font-size: 16px;
+        color: var(--text2);
+        line-height: 1.75;
+        margin-bottom: 36px;
+        max-width: 480px;
+      }
+      .hero-buttons {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        background: var(--rose);
+        color: #fff;
+        padding: 14px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .btn-primary:hover {
+        background: var(--rose-dark);
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--text);
+        padding: 14px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        border: 2px solid var(--border);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition:
+          border-color 0.2s,
+          color 0.2s,
+          transform 0.2s;
+      }
+      .btn-secondary:hover {
+        border-color: var(--rose);
+        color: var(--rose);
+        transform: translateY(-2px);
+      }
+
+      .hero-trust {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .hero-stars {
+        display: flex;
+        gap: 3px;
+      }
+      .hero-trust p, .hero-trust-text {
+        font-size: 13px;
+        color: var(--text2);
+      }
+      .hero-trust strong {
+        color: var(--text);
+      }
+
+      .hero-visual {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+      }
+      .hero-photo-wrap {
+        position: relative;
+        width: 100%;
+        max-width: 420px;
+      }
+      .hero-photo-frame {
+        width: 100%;
+        aspect-ratio: 3/4;
+        border-radius: 40px 40px 120px 40px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 30px 80px rgba(220, 80, 100, 0.25);
+      }
+      .hero-photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .hero-photo-deco-1 {
+        position: absolute;
+        top: -20px;
+        right: -20px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 3px solid var(--rose-light);
+        z-index: -1;
+      }
+      .hero-photo-deco-2 {
+        position: absolute;
+        bottom: -16px;
+        left: -16px;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: var(--rose-light);
+        z-index: -1;
+      }
+      .hero-photo-badge {
+        position: absolute;
+        bottom: 28px;
+        left: -24px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 18px;
+        box-shadow: 0 8px 30px var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .hero-photo-badge-icon {
+        width: 38px;
+        height: 38px;
+        background: var(--rose-light);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .hero-photo-badge strong {
+        display: block;
+        font-size: 15px;
+        color: var(--text);
+        font-family: "Playfair Display", serif;
+      }
+      .hero-photo-badge span {
+        font-size: 11px;
+        color: var(--text2);
+      }
+      .hero-stat-cards {
+        position: absolute;
+        top: 30px;
+        right: -30px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .stat-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 16px;
+        text-align: center;
+        box-shadow: 0 8px 30px var(--shadow);
+        min-width: 100px;
+      }
+      .stat-card strong {
+        display: block;
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        color: var(--rose);
+      }
+      .stat-card span {
+        font-size: 10px;
+        color: var(--text2);
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* ─── COMMON ─── */
+      section {
+        padding: 90px 24px;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .section-label {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 10px;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(28px, 4vw, 46px);
+        color: var(--text);
+        line-height: 1.15;
+        margin-bottom: 14px;
+      }
+      .section-title em {
+        font-style: italic;
+        color: var(--rose);
+      }
+      .section-desc {
+        font-size: 15px;
+        color: var(--text2);
+        line-height: 1.75;
+        max-width: 560px;
+      }
+      .section-head {
+        margin-bottom: 52px;
+      }
+      .section-head.center {
+        text-align: center;
+      }
+      .section-head.center .section-desc {
+        margin: 0 auto;
+      }
+      .divider {
+        width: 52px;
+        height: 3px;
+        background: var(--rose);
+        border-radius: 2px;
+        margin: 12px 0 0;
+      }
+      .center .divider {
+        margin: 12px auto 0;
+      }
+
+      /* ─── STATS BAR ─── */
+      .stats-bar {
+        background: var(--stats-bg);
+      }
+      .stats-bar-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .stat-bar-item {
+        padding: 44px 24px;
+        text-align: center;
+        border-right: 1px solid #2a2a2a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .stat-bar-item:last-child {
+        border-right: none;
+      }
+      .stat-bar-icon {
+        width: 48px;
+        height: 48px;
+        background: rgba(220, 80, 100, 0.2);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .stat-bar-item strong {
+        font-family: "Playfair Display", serif;
+        font-size: 42px;
+        color: var(--rose);
+        line-height: 1;
+      }
+      .stat-bar-item span {
+        font-size: 12px;
+        color: #aaa;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      /* ─── ABOUT ─── */
+      .about {
+        background: var(--bg2);
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 70px;
+        align-items: center;
+      }
+      .about-photo-wrap {
+        position: relative;
+        display: flex;
+        justify-content: center;
+      }
+      .about-photo-main {
+        width: 100%;
+        max-width: 380px;
+        aspect-ratio: 3/4;
+        border-radius: 30px 30px 100px 30px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(220, 80, 100, 0.2);
+        position: relative;
+      }
+      .about-photo-main img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .about-photo-accent {
+        position: absolute;
+        bottom: 30px;
+        right: -20px;
+        width: 130px;
+        aspect-ratio: 1;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 4px solid var(--bg2);
+        box-shadow: 0 10px 30px var(--shadow);
+      }
+      .about-photo-accent img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .about-photo-deco {
+        position: absolute;
+        top: -15px;
+        left: -15px;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        border: 3px dashed var(--rose);
+        opacity: 0.3;
+      }
+      .about-features {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        margin-top: 32px;
+      }
+      .feat-item {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .feat-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--rose-light);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .feat-item h4 {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: var(--text);
+      }
+      .feat-item p {
+        font-size: 13px;
+        color: var(--text2);
+        line-height: 1.65;
+      }
+
+      /* ─── SERVICES ─── */
+      .services {
+        background: var(--bg);
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 20px;
+      }
+
+      .service-card {
+        background: transparent;
+        border: none;
+        border-radius: 20px;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 50px rgba(220, 80, 100, 0.12);
+      }
+      .service-icon {
+        width: 180px;
+        height: auto;
+        background: transparent;
+        border-radius: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin: 0;
+        padding: 0;
+        transition: transform 0.25s;
+      }
+      .service-card:hover .service-icon {
+        background: transparent;
+        transform: scale(1.06);
+      }
+      .service-icon img {
+        width: 170px;
+        height: 170px;
+        object-fit: contain;
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+      .service-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 17px;
+        color: var(--text);
+      }
+      .service-card p {
+        font-size: 13px;
+        color: var(--text2);
+        line-height: 1.65;
+        text-align: justify;
+      }
+
+      /* ─── TARIFS ─── */
+      .tarifs {
+        background: var(--bg2);
+      }
+      .tarifs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 18px;
+      }
+      .tarif-card {
+        background: var(--card);
+        border: 1.5px solid var(--border);
+        border-radius: 20px;
+        padding: 28px 24px;
+        position: relative;
+        transition:
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+      .tarif-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 40px var(--shadow);
+      }
+      .tarif-card.featured {
+        border-color: var(--rose);
+        box-shadow: 0 0 0 3px rgba(220, 80, 100, 0.12);
+      }
+      .featured-badge {
+        position: absolute;
+        top: -13px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--rose);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 5px 18px;
+        border-radius: 50px;
+        white-space: nowrap;
+      }
+      .tarif-type {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--rose);
+        margin-bottom: 5px;
+      }
+      .tarif-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 16px;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+      .tarif-sub {
+        font-size: 12px;
+        color: var(--text2);
+        margin-bottom: 18px;
+      }
+      .tarif-price {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+      }
+      .tarif-price strong {
+        font-family: "Playfair Display", serif;
+        font-size: 36px;
+        color: var(--text);
+      }
+      .tarif-price span {
+        font-size: 13px;
+        color: var(--text2);
+      }
+      .payment-section {
+        margin-top: 44px;
+      }
+      .payment-section h4 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 18px;
+        text-align: center;
+        color: var(--text);
+      }
+      .payment-methods {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .pay-logo img {
+        height: 48px;
+        width: auto;
+        display: block;
+      }
+
+      /* ─── REALISATIONS ─── */
+      .realisations {
+        background: var(--bg);
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto;
+        gap: 16px;
+      }
+      .gallery-item {
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        background: var(--bg2);
+        cursor: pointer;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        border: 1px solid var(--border);
+      }
+      .gallery-item:hover {
+        transform: scale(1.02);
+        box-shadow: 0 20px 50px rgba(220, 80, 100, 0.2);
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.05);
+      }
+      .gallery-item:nth-child(1) {
+        aspect-ratio: 4/5;
+      }
+      .gallery-item:nth-child(2) {
+        aspect-ratio: 3/4;
+        grid-row: span 1;
+      }
+      .gallery-item:nth-child(3) {
+        aspect-ratio: 4/5;
+      }
+      .gallery-item:nth-child(4) {
+        aspect-ratio: 4/3;
+      }
+      .gallery-item:nth-child(5) {
+        aspect-ratio: 4/3;
+      }
+      .gallery-item:nth-child(6) {
+        aspect-ratio: 4/3;
+      }
+      .gallery-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(26, 26, 26, 0.8) 0%,
+          transparent 50%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+        display: flex;
+        align-items: flex-end;
+        padding: 20px;
+      }
+      .gallery-item:hover .gallery-overlay {
+        opacity: 1;
+      }
+      .gallery-label {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(26, 26, 26, 0.72));
+        padding: 28px 16px 16px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+      }
+      .gallery-placeholder {
+        width: 100%;
+        height: 100%;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: var(--text2);
+        background: var(--bg2);
+      }
+      .gallery-placeholder svg {
+        opacity: 0.35;
+      }
+      .gallery-placeholder span {
+        font-size: 12px;
+        opacity: 0.5;
+      }
+
+      /* ─── LIGHTBOX ─── */
+      .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(0, 0, 0, 0.92);
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .lightbox.open {
+        display: flex;
+      }
+      .lightbox img {
+        max-width: 90vw;
+        max-height: 90vh;
+        border-radius: 16px;
+        object-fit: contain;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+      }
+      .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        width: 44px;
+        height: 44px;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 22px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+      .lightbox-close:hover {
+        background: var(--rose);
+      }
+      .lightbox-label {
+        position: absolute;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        padding: 8px 20px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1.5px solid rgba(255,255,255,0.2);
+        border-radius: 50%;
+        color: #fff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s, transform 0.2s;
+        z-index: 10001;
+      }
+      .lightbox-nav:hover {
+        background: var(--rose);
+        border-color: var(--rose);
+      }
+      .lightbox-prev { left: 20px; }
+      .lightbox-next { right: 20px; }
+      @media (max-width: 480px) {
+        .lightbox-prev { left: 8px; }
+        .lightbox-next { right: 8px; }
+        .lightbox-nav { width: 40px; height: 40px; }
+      }
+      .lightbox-counter {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(255,255,255,0.1);
+        color: #fff;
+        padding: 5px 14px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      /* ─── TÉMOIGNAGES CARROUSEL ─── */
+      .temoignages {
+        background: var(--bg2);
+      }
+      .temo-carousel-wrapper {
+        position: relative;
+        overflow: hidden;
+      }
+      .temo-track-outer {
+        overflow: hidden;
+        width: 100%;
+        cursor: grab;
+        user-select: none;
+      }
+      .temo-track-outer:active {
+        cursor: grabbing;
+      }
+      .temo-track {
+        display: flex;
+        gap: 20px;
+        transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        will-change: transform;
+      }
+      .temo-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 30px 26px;
+        flex: 0 0 calc(33.333% - 14px);
+        min-width: 0;
+        transition:
+          box-shadow 0.25s,
+          border-color 0.25s;
+      }
+      .temo-card:hover {
+        box-shadow: 0 12px 40px rgba(220, 80, 100, 0.1);
+        border-color: var(--border);
+      }
+      .temo-quote {
+        display: flex;
+        gap: 3px;
+        margin-bottom: 14px;
+      }
+      .temo-text {
+        font-size: 14px;
+        color: var(--text2);
+        line-height: 1.75;
+        font-style: italic;
+        margin-bottom: 22px;
+      }
+      .temo-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .temo-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--rose-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--rose);
+        flex-shrink: 0;
+      }
+      .temo-author strong {
+        font-size: 14px;
+        display: block;
+        margin-bottom: 2px;
+        color: var(--text);
+      }
+      .temo-author span {
+        font-size: 12px;
+        color: var(--rose);
+        font-weight: 500;
+      }
+      .temo-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 36px;
+      }
+      .temo-btn {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.2s,
+          border-color 0.2s,
+          transform 0.15s;
+        flex-shrink: 0;
+      }
+      .temo-btn:hover {
+        background: var(--rose);
+        border-color: var(--rose);
+        color: #fff;
+        transform: scale(1.08);
+      }
+      .temo-btn:hover svg {
+        stroke: #fff;
+      }
+      .temo-dots {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .temo-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--border);
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.2s,
+          width 0.3s;
+        border: none;
+        padding: 0;
+      }
+      .temo-dot.active {
+        background: var(--rose);
+        width: 24px;
+        border-radius: 4px;
+      }
+
+      /* ─── FAQ ─── */
+      .faq {
+        background: var(--bg);
+      }
+      .faq-list {
+        max-width: 760px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .faq-item {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 20px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        text-align: left;
+        gap: 14px;
+        font-family: "Inter", sans-serif;
+      }
+      .faq-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--rose-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition:
+          transform 0.3s,
+          background 0.2s;
+      }
+      .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--rose);
+      }
+      .faq-item.open .faq-icon svg line {
+        stroke: #fff;
+      }
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+      }
+      .faq-item.open .faq-answer {
+        max-height: 300px;
+      }
+      .faq-answer p {
+        padding: 0 24px 20px;
+        font-size: 13px;
+        color: var(--text2);
+        line-height: 1.75;
+      }
+      .faq-whatsapp {
+        text-align: center;
+        margin-top: 36px;
+      }
+      .faq-whatsapp p {
+        font-size: 14px;
+        color: var(--text2);
+        margin-bottom: 14px;
+      }
+      .btn-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #25d366;
+        color: #fff;
+        padding: 13px 28px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .btn-whatsapp:hover {
+        background: #1ebc59;
+        transform: translateY(-2px);
+      }
+
+      /* ─── CONTACT ─── */
+      .contact {
+        background: var(--bg2);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 60px;
+        align-items: start;
+      }
+      .contact-info p {
+        font-size: 15px;
+        color: var(--text2);
+        line-height: 1.75;
+        margin-bottom: 32px;
+      }
+      .contact-items {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .contact-item {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .contact-item-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--card);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 16px var(--shadow);
+      }
+      .contact-item strong {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 2px;
+        color: var(--text);
+      }
+      .contact-item span {
+        font-size: 13px;
+        color: var(--text2);
+      }
+      .contact-form {
+        background: var(--card);
+        border-radius: 24px;
+        padding: 36px 32px;
+        box-shadow: 0 20px 60px var(--shadow);
+        border: 1px solid var(--border);
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        margin-bottom: 16px;
+      }
+      .form-group label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+        letter-spacing: 0.3px;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        padding: 11px 14px;
+        font-size: 13px;
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        background: var(--bg2);
+        outline: none;
+        transition:
+          border-color 0.2s,
+          background 0.3s;
+        width: 100%;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--rose);
+        background: var(--bg);
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+      .btn-submit {
+        width: 100%;
+        background: var(--rose);
+        color: #fff;
+        border: none;
+        border-radius: 50px;
+        padding: 15px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .btn-submit:hover {
+        background: var(--rose-dark);
+        transform: translateY(-2px);
+      }
+
+      /* ─── CTA BAND ─── */
+      .cta-band {
+        background: var(--rose-dark);
+        padding: 80px 24px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-band::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(255, 255, 255, 0.07) 0%,
+          transparent 70%
+        );
+      }
+      .cta-band h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(26px, 4vw, 44px);
+        color: #fff;
+        margin-bottom: 10px;
+        position: relative;
+      }
+      .cta-band h2 em {
+        font-style: italic;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .cta-band p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 15px;
+        margin-bottom: 30px;
+        position: relative;
+      }
+      .btn-white {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff;
+        color: var(--rose-dark);
+        padding: 14px 32px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        position: relative;
+      }
+      .btn-white:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      /* ─── FOOTER ─── */
+      footer {
+        background: var(--footer-bg);
+        padding: 60px 24px 28px;
+        color: var(--footer-text);
+      }
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 44px;
+      }
+      .footer-brand-name {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #fff;
+        display: block;
+        margin-bottom: 3px;
+      }
+      .footer-brand-sub {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--rose);
+        display: block;
+        margin-bottom: 14px;
+      }
+      .footer-brand p {
+        font-size: 13px;
+        line-height: 1.7;
+        max-width: 300px;
+      }
+      .footer-col h5 {
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col ul a {
+        text-decoration: none;
+        font-size: 13px;
+        color: var(--footer-text);
+        transition: color 0.2s;
+      }
+      .footer-col ul a:hover {
+        color: var(--rose);
+      }
+      .footer-bottom {
+        border-top: 1px solid #222;
+        padding-top: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .footer-bottom p {
+        font-size: 12px;
+      }
+      .footer-bottom a {
+        color: var(--rose);
+        text-decoration: none;
+      }
+
+      /* ─── RESPONSIVE ─── */
+      @media (max-width: 960px) {
+        .nav-links {
+          display: none;
+        }
+        .burger {
+          display: flex;
+        }
+        .hero-inner {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 40px;
+        }
+        .hero p {
+          margin: 0 auto 36px;
+        }
+        .hero-buttons {
+          justify-content: center;
+        }
+        .hero-trust {
+          justify-content: center;
+        }
+        .hero-visual {
+          order: -1;
+        }
+        .hero-stat-cards {
+          right: 0;
+          top: 16px;
+        }
+        .hero-photo-badge {
+          left: -10px;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .about-photo-wrap {
+          order: -1;
+        }
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .gallery-item:nth-child(1),
+        .gallery-item:nth-child(2),
+        .gallery-item:nth-child(3) {
+          aspect-ratio: 3/4;
+        }
+        .gallery-item:nth-child(4),
+        .gallery-item:nth-child(5),
+        .gallery-item:nth-child(6) {
+          aspect-ratio: 4/3;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .temo-card {
+          flex: 0 0 calc(50% - 10px);
+        }
+      }
+
+      @media (max-width: 600px) {
+        section {
+          padding: 64px 20px;
+        }
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+        .gallery-item,
+        .gallery-item:nth-child(n) {
+          aspect-ratio: 4/3 !important;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats-bar-inner {
+          grid-template-columns: 1fr;
+        }
+        .stat-bar-item {
+          border-right: none;
+          border-bottom: 1px solid #2a2a2a;
+          padding: 32px 20px;
+        }
+        .stat-bar-item:last-child {
+          border-bottom: none;
+        }
+        .tarifs-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-form {
+          padding: 26px 18px;
+        }
+        .hero-stat-cards {
+          position: static;
+          transform: none;
+          flex-direction: row;
+          justify-content: center;
+          margin-top: 16px;
+          flex-wrap: wrap;
+        }
+        .hero-photo-badge {
+          left: 0;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+        .cta-band {
+          padding: 60px 20px;
+        }
+        .temo-card {
+          flex: 0 0 calc(100% - 0px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ─── LIGHTBOX ─── -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+      <button class="lightbox-close" onclick="closeLightboxBtn()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" onclick="lightboxNav(-1)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <img id="lightboxImg" src="" alt="" />
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" onclick="lightboxNav(1)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="lightbox-label" id="lightboxLabel"></div>
+      <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+
+    <!-- ─── NAVBAR ─── -->
+    <nav>
+      <div class="nav-inner">
+        <div class="nav-logo">
+          <span>Curties Magic Fingers</span>
+          <span>Maquilleuse Professionnelle</span>
+        </div>
+        <div class="nav-right">
+          <ul class="nav-links">
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#tarifs">Tarifs</a></li>
+            <li><a href="#realisations">Réalisations</a></li>
+            <li><a href="#temoignages">Témoignages</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact" class="nav-cta">Réserver</a></li>
+          </ul>
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Changer de thème"
+          >
+            <svg
+              class="icon-sun"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#e8627a"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg
+              class="icon-moon"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#f07880"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <button class="burger" id="burger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#apropos" class="mobile-link">À propos</a>
+      <a href="#services" class="mobile-link">Services</a>
+      <a href="#tarifs" class="mobile-link">Tarifs</a>
+      <a href="#realisations" class="mobile-link">Réalisations</a>
+      <a href="#temoignages" class="mobile-link">Témoignages</a>
+      <a href="#faq" class="mobile-link">FAQ</a>
+      <a href="#contact" class="mobile-link mobile-cta">Réserver</a>
+    </div>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero" id="accueil">
+      <div class="hero-bg">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="8%" cy="20%" r="200" fill="#e8627a" opacity=".05" />
+          <circle cx="92%" cy="75%" r="250" fill="#e8627a" opacity=".04" />
+          <ellipse
+            cx="55%"
+            cy="5%"
+            rx="160"
+            ry="90"
+            fill="#e8627a"
+            opacity=".03"
+          />
+        </svg>
+      </div>
+      <div class="hero-inner">
+        <div>
+          <div class="hero-badge">
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            >
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+              />
+            </svg>
+            Artiste de beauté · Bouaké
+          </div>
+          <h1>Sublimer votre<br /><em>beauté naturelle</em></h1>
+          <p>
+            5 ans d'expérience au service de votre élégance. Mariages, soirées,
+            shootings et bien plus, à Bouaké et partout en Côte d'Ivoire.
+          </p>
+          <div class="hero-buttons">
+            <a href="#realisations" class="btn-primary">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              Voir mes réalisations
+            </a>
+            <a href="#contact" class="btn-secondary">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.18a2 2 0 0 1 1.98-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.38a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+              Me contacter
+            </a>
+          </div>
+          <div class="hero-trust" style="flex-wrap:wrap;align-items:center;">
+            <div class="hero-stars" style="flex-shrink:0;">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="#e8627a"
+                stroke="none"
+              >
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="#e8627a"
+                stroke="none"
+              >
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="#e8627a"
+                stroke="none"
+              >
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="#e8627a"
+                stroke="none"
+              >
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="#e8627a"
+                stroke="none"
+              >
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+            </div>
+            <span class="hero-trust-text">+200 clientes satisfaites · Disponible 7j/7</span>
+          </div>
+        </div>
+        <!-- HERO PHOTO -->
+        <div class="hero-visual">
+          <div class="hero-photo-wrap">
+            <div class="hero-photo-frame">
+              <img
+                src="images/Colo.jpeg"
+                alt="Colombe Kouadio - Maquilleuse professionnelle"
+              />
+            </div>
+            <div class="hero-photo-deco-1"></div>
+            <div class="hero-photo-deco-2"></div>
+            <div class="hero-photo-badge">
+              <div class="hero-photo-badge-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#e8627a"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <polygon
+                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Colombe Kouadio</strong>
+                <span>Maquilleuse professionnelle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── STATS BAR ─── -->
+    <div class="stats-bar">
+      <div class="stats-bar-inner">
+        <div class="stat-bar-item">
+          <div class="stat-bar-icon">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#e8627a"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <strong>5</strong><span>Années d'expérience</span>
+        </div>
+        <div class="stat-bar-item">
+          <div class="stat-bar-icon">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#e8627a"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <strong>200+</strong><span>Clientes satisfaites</span>
+        </div>
+        <div class="stat-bar-item">
+          <div class="stat-bar-icon">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#e8627a"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <strong>100%</strong><span>Taux de satisfaction</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── À PROPOS ─── -->
+    <section class="about" id="apropos">
+      <div class="container about-grid">
+        <div class="about-photo-wrap">
+          <div class="about-photo-main">
+            <img
+              src="images/colo en action.jpeg"
+              alt="Colombe Kouadio en action"
+            />
+          </div>
+        </div>
+        <div>
+          <span class="section-label">À propos</span>
+          <h2 class="section-title">L'Art au Bout<br /><em>des Doigts</em></h2>
+          <div class="divider"></div>
+          <br />
+          <p
+            style="
+              font-size: 15px;
+              color: var(--text2);
+              line-height: 1.8;
+              margin-bottom: 14px;
+            "
+          >
+            Je suis Colombe Kouadio, maquilleuse professionnelle basée en Côte
+            d'Ivoire avec 5 ans d'expérience. Je mets mon talent et ma passion
+            au service de votre beauté pour tous vos événements importants.
+          </p>
+          <p
+            style="
+              font-size: 15px;
+              color: var(--text2);
+              line-height: 1.8;
+              margin-bottom: 30px;
+            "
+          >
+            Chaque visage est une toile unique. Mon approche allie technique
+            maîtrisée et sensibilité artistique pour révéler votre éclat
+            naturel, qu'il s'agisse d'un mariage traditionnel, d'un shooting
+            photo ou de votre Kokoko.
+          </p>
+          <div class="about-features">
+            <div class="feat-item">
+              <div class="feat-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#e8627a"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                  <path d="M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <div>
+                <h4>Approche artistique</h4>
+                <p>
+                  Chaque visage est une toile unique. Je révèle votre éclat
+                  naturel avec sensibilité et précision.
+                </p>
+              </div>
+            </div>
+            <div class="feat-item">
+              <div class="feat-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#e8627a"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h4>Produits adaptés</h4>
+                <p>
+                  Produits professionnels résistants à la chaleur ivoirienne,
+                  pour toutes les carnations.
+                </p>
+              </div>
+            </div>
+            <div class="feat-item">
+              <div class="feat-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#e8627a"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div>
+                <h4>Disponible 7j/7</h4>
+                <p>
+                  Je m'adapte à votre emploi du temps pour être là lors de
+                  chaque moment important.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SERVICES ─── -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-label">Ce que je propose</span>
+          <h2 class="section-title">Mes <em>Prestations</em></h2>
+          <div class="divider"></div>
+          <br />
+          <p class="section-desc">
+            Un maquillage adapté à chaque occasion, pour chaque personnalité.
+          </p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <img
+                src="images/vect. mariage civil.png"
+                alt="Mariage Civil"
+                width="48"
+                height="48"
+              />
+            </div>
+            <h3>Mariage Civil</h3>
+            <p>
+              Un maquillage élégant et durable pour sceller votre union devant
+              la loi.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <img
+                src="images/vect. mariage traditionnel.png"
+                alt="Mariage Traditionnel"
+                width="48"
+                height="48"
+              />
+            </div>
+            <h3>Mariage Traditionnel</h3>
+            <p>
+              Un maquillage qui honore vos traditions culturelles avec
+              raffinement.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <img
+                src="images/vect. mariage religieux.png"
+                alt="Mariage Religieux"
+                width="48"
+                height="48"
+              />
+            </div>
+            <h3>Mariage Religieux</h3>
+            <p>
+              La pureté et l'éclat d'un maquillage conçu pour votre jour sacré.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <img
+                src="images/vect. anniversaire et soirée.png"
+                alt="Anniversaire et Soirée"
+                width="48"
+                height="48"
+              />
+            </div>
+            <h3>Anniversaire et Soirée</h3>
+            <p>
+              Rayonnez lors de votre fête avec un maquillage glamour longue
+              tenue.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <img
+                src="images/bapteme religieux.png"
+                alt="Baptême"
+                width="48"
+                height="48"
+              />
+            </div>
+            <h3>Baptême</h3>
+            <p>
+              Un maquillage frais et naturel pour célébrer ce moment béni en
+              beauté.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <img
+                src="images/vect. dame de compagnie.png"
+                alt="Dame de compagnie"
+                width="48"
+                height="48"
+              />
+            </div>
+            <h3>Dame de compagnie</h3>
+            <p>
+              Un look coordonné et élégant pour toutes les accompagnatrices.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <img
+                src="images/shooting illustration.png"
+                alt="Shooting Photo"
+                width="48"
+                height="48"
+              />
+            </div>
+            <h3>Shooting Photo</h3>
+            <p>
+              Un maquillage précis, conçu pour sublimer chaque angle face à
+              l'objectif.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <img
+                src="images/vect. présentation kokoko.png"
+                alt="Présentation Kokoko"
+                width="48"
+                height="48"
+              />
+            </div>
+            <h3>Présentation Kokoko</h3>
+            <p>
+              Un maquillage de prestige pour votre Kokoko — le grand jour à son
+              apogée.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TARIFS ─── -->
+    <section class="tarifs" id="tarifs">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-label">Grille tarifaire</span>
+          <h2 class="section-title">
+            Prestations d'exception<br /><em>à votre portée</em>
+          </h2>
+          <div class="divider"></div>
+          <br />
+          <p class="section-desc">Tous les prix sont en Francs CFA (FCFA).</p>
+        </div>
+        <div class="tarifs-grid">
+          <div class="tarif-card">
+            <div class="tarif-type">Jour Simple</div>
+            <h3>Make up Jour et Shooting</h3>
+            <p class="tarif-sub">Shooting photo inclus</p>
+            <div class="tarif-price">
+              <strong>15 000</strong><span>FCFA</span>
+            </div>
+          </div>
+          <div class="tarif-card">
+            <div class="tarif-type">Soirée</div>
+            <h3>Make up Anniversaire et Soirée</h3>
+            <p class="tarif-sub">Longue tenue garantie</p>
+            <div class="tarif-price">
+              <strong>20 000</strong><span>FCFA</span>
+            </div>
+          </div>
+          <div class="tarif-card">
+            <div class="tarif-type">Prestige</div>
+            <h3>Make up Kokoko</h3>
+            <p class="tarif-sub">Maquillage de prestige</p>
+            <div class="tarif-price">
+              <strong>30 000</strong><span>FCFA</span>
+            </div>
+          </div>
+          <div class="tarif-card">
+            <div class="tarif-type">Dot</div>
+            <h3>Make up Dot</h3>
+            <p class="tarif-sub">Demi-journée</p>
+            <div class="tarif-price">
+              <strong>45 000</strong><span>FCFA</span>
+            </div>
+          </div>
+          <div class="tarif-card">
+            <div class="tarif-type">Dot</div>
+            <h3>Make up Dot</h3>
+            <p class="tarif-sub">Journée complète</p>
+            <div class="tarif-price">
+              <strong>70 000</strong><span>FCFA</span>
+            </div>
+          </div>
+          <div class="tarif-card">
+            <div class="tarif-type">Mariage Civil</div>
+            <h3>Make up Mariage Civil</h3>
+            <p class="tarif-sub">Demi-journée</p>
+            <div class="tarif-price">
+              <strong>45 000</strong><span>FCFA</span>
+            </div>
+          </div>
+          <div class="tarif-card featured">
+            <div class="featured-badge">Le plus demandé</div>
+            <div class="tarif-type">Mariage Civil</div>
+            <h3>Make up Mariage Civil</h3>
+            <p class="tarif-sub">Journée complète</p>
+            <div class="tarif-price">
+              <strong>70 000</strong><span>FCFA</span>
+            </div>
+          </div>
+        </div>
+        <div class="payment-section">
+          <h4>Modes de paiement acceptés</h4>
+          <div class="payment-methods">
+            <div class="pay-logo">
+              <img src="images/payment-logo.png" alt="Modes de paiement" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── RÉALISATIONS ─── -->
+    <section class="realisations" id="realisations">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-label">Galerie</span>
+          <h2 class="section-title">Quelques <em>Réalisations</em></h2>
+          <div class="divider"></div>
+          <br />
+          <p class="section-desc">
+            Chaque maquillage est une création unique, adaptée à votre beauté.
+          </p>
+        </div>
+        <div class="gallery-grid">
+          <div
+            class="gallery-item"
+            onclick="openLightbox(0)"
+          >
+            <img
+              src="images/mariage traditionnel.jpeg"
+              alt="Mariage Traditionnel"
+              loading="lazy"
+            />
+            <div class="gallery-label">Mariage Traditionnel</div>
+          </div>
+          <div
+            class="gallery-item"
+            onclick="openLightbox(1)"
+          >
+            <img
+              src="images/shooting.jpeg"
+              alt="Shooting Photo"
+              loading="lazy"
+            />
+            <div class="gallery-label">Shooting Photo</div>
+          </div>
+          <div
+            class="gallery-item"
+            onclick="openLightbox(2)"
+          >
+            <img
+              src="images/soiree glamour.jpeg"
+              alt="Soirée Glamour"
+              loading="lazy"
+            />
+            <div class="gallery-label">Soirée Glamour</div>
+          </div>
+          <div
+            class="gallery-item"
+            onclick="openLightbox(3)"
+          >
+            <img
+              src="images/kokoko prestige.jpeg"
+              alt="Kokoko Prestige"
+              loading="lazy"
+            />
+            <div class="gallery-label">Kokoko Prestige</div>
+          </div>
+          <div
+            class="gallery-item"
+            onclick="openLightbox(4)"
+          >
+            <img
+              src="images/mariage religieux.jpeg"
+              alt="Mariée Religieuse"
+              loading="lazy"
+            />
+            <div class="gallery-label">Mariage Religieux</div>
+          </div>
+          <div
+            class="gallery-item"
+            onclick="openLightbox(5)"
+          >
+            <img src="images/bapteme.jpeg" alt="Baptême" loading="lazy" />
+            <div class="gallery-label">Baptême</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TÉMOIGNAGES CARROUSEL ─── -->
+    <section class="temoignages" id="temoignages">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-label">Témoignages</span>
+          <h2 class="section-title">
+            Ce que disent<br /><em>mes clientes</em>
+          </h2>
+          <div class="divider"></div>
+          <br />
+          <p class="section-desc">
+            La confiance de mes clientes est ma plus grande récompense.
+          </p>
+        </div>
+        <div class="temo-carousel-wrapper">
+          <div class="temo-track-outer" id="temoTrackOuter">
+            <div class="temo-track" id="temoTrack">
+              <div class="temo-card">
+                <div class="temo-quote">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                </div>
+                <p class="temo-text">
+                  « Colombe est une vraie artiste ! Mon maquillage était parfait
+                  toute la journée. Je la recommande vivement à toutes les
+                  futures mariées. »
+                </p>
+                <div class="temo-author">
+                  <div class="temo-avatar">AK</div>
+                  <div>
+                    <strong>Ama K.</strong><span>Mariage Traditionnel</span>
+                  </div>
+                </div>
+              </div>
+              <div class="temo-card">
+                <div class="temo-quote">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                </div>
+                <p class="temo-text">
+                  « Professionnelle, ponctuelle et talentueuse. Magic Fingers,
+                  c'est vraiment magique ! Mon shooting a été une réussite
+                  totale. »
+                </p>
+                <div class="temo-author">
+                  <div class="temo-avatar">FD</div>
+                  <div>
+                    <strong>Fatoumata D.</strong><span>Shooting Photo</span>
+                  </div>
+                </div>
+              </div>
+              <div class="temo-card">
+                <div class="temo-quote">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                </div>
+                <p class="temo-text">
+                  « J'ai eu tellement de compliments lors de ma fête. Merci
+                  Colombe pour ce travail magnifique — tout le monde voulait
+                  savoir qui m'avait maquillée ! »
+                </p>
+                <div class="temo-author">
+                  <div class="temo-avatar">SB</div>
+                  <div>
+                    <strong>Solange B.</strong><span>Anniversaire</span>
+                  </div>
+                </div>
+              </div>
+              <div class="temo-card">
+                <div class="temo-quote">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                </div>
+                <p class="temo-text">
+                  « Colombe a su exactement ce dont j'avais besoin pour mon
+                  Kokoko. Le résultat était époustouflant, j'ai reçu des
+                  félicitations toute la journée ! »
+                </p>
+                <div class="temo-author">
+                  <div class="temo-avatar">NK</div>
+                  <div>
+                    <strong>Nadia K.</strong><span>Présentation Kokoko</span>
+                  </div>
+                </div>
+              </div>
+              <div class="temo-card">
+                <div class="temo-quote">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="#e8627a"
+                    stroke="none"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                </div>
+                <p class="temo-text">
+                  « Une expérience inoubliable ! Colombe est douce, à l'écoute
+                  et d'une précision remarquable. Je la recommande les yeux
+                  fermés pour votre mariage religieux. »
+                </p>
+                <div class="temo-author">
+                  <div class="temo-avatar">MT</div>
+                  <div>
+                    <strong>Marie T.</strong><span>Mariage Religieux</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="temo-card">
+                <div class="temo-quote">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p class="temo-text">« J'ai fait appel à Colombe pour mon baptême et le résultat était magnifique. Tous mes invités me complimentaient toute la journée. Merci infiniment ! »</p>
+                <div class="temo-author">
+                  <div class="temo-avatar">SB</div>
+                  <div><strong>Sandrine B.</strong><span>Baptême</span></div>
+                </div>
+              </div>
+
+              <div class="temo-card">
+                <div class="temo-quote">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p class="temo-text">« Colombe a su sublimer ma tenue de Kokoko avec un maquillage digne des plus grandes. Son sens du détail et sa créativité sont hors du commun. »</p>
+                <div class="temo-author">
+                  <div class="temo-avatar">RK</div>
+                  <div><strong>Raïssa K.</strong><span>Kokoko Prestige</span></div>
+                </div>
+              </div>
+
+              <div class="temo-card">
+                <div class="temo-quote">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#e8627a" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p class="temo-text">« Je cherchais une maquilleuse professionnelle pour mon shooting photo et Colombe a dépassé toutes mes attentes. Les photos sont époustouflantes ! »</p>
+                <div class="temo-author">
+                  <div class="temo-avatar">ND</div>
+                  <div><strong>Nadia D.</strong><span>Shooting Photo</span></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="temo-nav">
+            <button class="temo-btn" id="temoPrev" aria-label="Précédent">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <div class="temo-dots" id="temoDots"></div>
+            <button class="temo-btn" id="temoNext" aria-label="Suivant">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FAQ ─── -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-label">FAQ</span>
+          <h2 class="section-title">Questions <em>Fréquentes</em></h2>
+          <div class="divider"></div>
+          <br />
+          <p class="section-desc">
+            Une question ? Retrouvez ici les réponses les plus courantes.
+          </p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Comment prendre rendez-vous ?
+              <div class="faq-icon">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#e8627a"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </div>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Vous pouvez me contacter directement via WhatsApp au 07 79 16 95
+                53 ou remplir le formulaire de contact en bas de cette page. Je
+                vous répondrai dans les plus brefs délais pour convenir d'une
+                date.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Travaillez-vous hors d'Abidjan ?
+              <div class="faq-icon">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#e8627a"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </div>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Oui, je suis disponible pour des déplacements partout en Côte
+                d'Ivoire. Des frais de déplacement peuvent s'appliquer selon la
+                distance. N'hésitez pas à me contacter pour en discuter.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Quelle est la durée d'un maquillage ?
+              <div class="faq-icon">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#e8627a"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </div>
+            </button>
+            <div class="faq-answer">
+              <p>
+                La durée varie selon la prestation : un maquillage simple prend
+                environ 45 minutes à 1 heure. Un maquillage de mariage peut
+                prendre 1h30 à 2h. Pour un groupe, comptez en conséquence par
+                personne.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Faut-il verser un acompte ?
+              <div class="faq-icon">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#e8627a"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </div>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Un acompte de 50% est requis pour confirmer votre réservation,
+                notamment pour les mariages et événements importants. Cela
+                permet de bloquer la date dans mon agenda.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Proposez-vous des forfaits groupe ?
+              <div class="faq-icon">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#e8627a"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </div>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Oui, je propose des tarifs spéciaux pour les groupes.
+                Contactez-moi avec le nombre de personnes et le type d'événement
+                pour un devis personnalisé.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Utilisez-vous des produits professionnels ?
+              <div class="faq-icon">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#e8627a"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </div>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Absolument. J'utilise exclusivement des produits professionnels
+                de haute qualité, adaptés à la chaleur ivoirienne et à toutes
+                les carnations de peau. Votre maquillage durera toute la
+                journée.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-whatsapp">
+          <p>
+            Vous ne trouvez pas votre réponse ? Contactez-moi directement sur
+            WhatsApp.
+          </p>
+          <a
+            href="https://wa.me/2250779169553"
+            class="btn-whatsapp"
+            target="_blank"
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="white">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+              />
+            </svg>
+            Contacter sur WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ─── -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <span class="section-label">Contact</span>
+            <h2 class="section-title">
+              Votre beauté mérite<br /><em>le meilleur</em>
+            </h2>
+            <div class="divider"></div>
+            <br />
+            <p>
+              Décrivez votre événement, je vous réponds rapidement pour convenir
+              d'un rendez-vous.
+            </p>
+            <div class="contact-items">
+              <div class="contact-item">
+                <div class="contact-item-icon">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#e8627a"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.18a2 2 0 0 1 1.98-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.38a16 16 0 0 0 6.29 6.29l.87-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                    />
+                  </svg>
+                </div>
+                <div><strong>Téléphone</strong><span>07 79 16 95 53</span></div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="#25D366"
+                  >
+                    <path
+                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+                    />
+                  </svg>
+                </div>
+                <div><strong>WhatsApp</strong><span>07 79 16 95 53</span></div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-item-icon">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#e8627a"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <strong>Localisation</strong
+                  ><span>Bouaké, Côte d'Ivoire</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form">
+            <form onsubmit="handleSubmit(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Nom complet *</label>
+                  <input
+                    type="text"
+                    id="nom"
+                    placeholder="Votre nom"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label>Numéro WhatsApp *</label>
+                  <input
+                    type="tel"
+                    id="tel"
+                    placeholder="07 XX XX XX XX"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Type d'événement *</label>
+                <select id="event" required>
+                  <option value="">Choisir...</option>
+                  <option>Mariage Civil</option>
+                  <option>Mariage Traditionnel</option>
+                  <option>Mariage Religieux</option>
+                  <option>Anniversaire et Soirée</option>
+                  <option>Baptême</option>
+                  <option>Dame de compagnie</option>
+                  <option>Shooting Photo</option>
+                  <option>Kokoko</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Date souhaitée</label>
+                <input type="date" id="date" />
+              </div>
+              <div class="form-group">
+                <label>Message</label>
+                <textarea
+                  id="message"
+                  placeholder="Décrivez votre événement, vos attentes..."
+                ></textarea>
+              </div>
+              <button type="submit" class="btn-submit">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+                Envoyer ma demande
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CTA BAND ─── -->
+    <div class="cta-band">
+      <div style="max-width: 700px; margin: 0 auto; position: relative">
+        <span class="section-label" style="color: rgba(255, 255, 255, 0.6)"
+          >Prêt à réserver ?</span
+        >
+        <h2>Votre beauté mérite<br /><em>le meilleur soin</em></h2>
+        <p>
+          Contactez Colombe dès maintenant — disponible pour tous vos
+          événements.
+        </p>
+        <a href="#contact" class="btn-white">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#c44e6a"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          Prendre rendez-vous
+        </a>
+      </div>
+    </div>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <span class="footer-brand-name">Curties Magic Fingers</span>
+            <span class="footer-brand-sub">Maquilleuse Professionnelle</span>
+            <p>
+              Maquilleuse professionnelle à Bouaké, Côte d'Ivoire. Disponible
+              pour tous vos événements — mariages, soirées, shootings et bien
+              plus.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h5>Services</h5>
+            <ul>
+              <li><a href="#services">Mariage Civil</a></li>
+              <li><a href="#services">Mariage Traditionnel</a></li>
+              <li><a href="#services">Anniversaire et Soirée</a></li>
+              <li><a href="#services">Shooting Photo</a></li>
+              <li><a href="#services">Kokoko</a></li>
+              <li><a href="#services">Baptême</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Informations</h5>
+            <ul>
+              <li><a href="#apropos">À propos</a></li>
+              <li><a href="#tarifs">Tarifs</a></li>
+              <li><a href="#realisations">Réalisations</a></li>
+              <li><a href="#temoignages">Témoignages</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            © 2026 Curties Magic Fingers · Colombe Kouadio · Tous droits
+            réservés
+          </p>
+          <p>
+            Conçu par
+            <a href="https://borisdev.netlify.app/" target="_blank"
+              >Boris Kouamé</a
+            >
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // ─── FORMULAIRE → WHATSAPP ───
+      function handleSubmit(e) {
+        e.preventDefault();
+        const nom = document.getElementById("nom").value.trim();
+        const tel = document.getElementById("tel").value.trim();
+        const event = document.getElementById("event").value;
+        const date = document.getElementById("date").value;
+        const message = document.getElementById("message").value.trim();
+
+        const dateFormatee = date
+          ? new Date(date).toLocaleDateString("fr-FR", {
+              day: "2-digit",
+              month: "long",
+              year: "numeric",
+            })
+          : "Non précisée";
+
+        const texte =
+          "🌸 *Nouvelle demande de réservation*\n\n" +
+          "👤 *Nom :* " +
+          nom +
+          "\n" +
+          "📞 *WhatsApp :* " +
+          tel +
+          "\n" +
+          "💄 *Prestation :* " +
+          (event || "Non précisée") +
+          "\n" +
+          "📅 *Date souhaitée :* " +
+          dateFormatee +
+          "\n" +
+          (message ? "💬 *Message :* " + message + "\n" : "") +
+          "\n_Envoyé depuis le site Curties Magic Fingers_";
+
+        const url =
+          "https://wa.me/2250779169553?text=" + encodeURIComponent(texte);
+        window.open(url, "_blank");
+      }
+
+      // ─── THEME ───
+      const html = document.documentElement;
+      const saved = localStorage.getItem("theme") || "light";
+      html.setAttribute("data-theme", saved);
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next =
+          html.getAttribute("data-theme") === "light" ? "dark" : "light";
+        html.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+      });
+
+      // ─── BURGER ───
+      const burger = document.getElementById("burger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      burger.addEventListener("click", () =>
+        mobileMenu.classList.toggle("open"),
+      );
+      document
+        .querySelectorAll(".mobile-link")
+        .forEach((l) =>
+          l.addEventListener("click", () =>
+            mobileMenu.classList.remove("open"),
+          ),
+        );
+
+      // ─── FAQ ───
+      function toggleFaq(btn) {
+        const item = btn.closest(".faq-item");
+        const isOpen = item.classList.contains("open");
+        document
+          .querySelectorAll(".faq-item.open")
+          .forEach((el) => el.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      }
+
+      // ─── LIGHTBOX ───
+      const galleryImages = [
+        { src: 'images/mariage traditionnel.jpeg', label: 'Mariage Traditionnel' },
+        { src: 'images/shooting.jpeg', label: 'Shooting Photo' },
+        { src: 'images/soiree glamour.jpeg', label: 'Soirée Glamour' },
+        { src: 'images/kokoko prestige.jpeg', label: 'Kokoko Prestige' },
+        { src: 'images/mariage religieux.jpeg', label: 'Mariage Religieux' },
+        { src: 'images/bapteme.jpeg', label: 'Baptême' },
+      ];
+      let lbIndex = 0;
+
+      function openLightbox(index) {
+        lbIndex = index;
+        updateLightbox();
+        document.getElementById('lightbox').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function updateLightbox() {
+        const item = galleryImages[lbIndex];
+        document.getElementById('lightboxImg').src = item.src;
+        document.getElementById('lightboxLabel').textContent = item.label;
+        document.getElementById('lightboxCounter').textContent = (lbIndex + 1) + ' / ' + galleryImages.length;
+      }
+      function lightboxNav(dir) {
+        lbIndex = (lbIndex + dir + galleryImages.length) % galleryImages.length;
+        updateLightbox();
+      }
+      function closeLightboxBtn() {
+        document.getElementById('lightbox').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+      function closeLightbox(e) {
+        if (e.target === document.getElementById('lightbox')) closeLightboxBtn();
+      }
+      document.addEventListener('keydown', (e) => {
+        if (!document.getElementById('lightbox').classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightboxBtn();
+        if (e.key === 'ArrowLeft') lightboxNav(-1);
+        if (e.key === 'ArrowRight') lightboxNav(1);
+      });
+      // Swipe tactile sur la lightbox
+      (function() {
+        let tsX = 0;
+        const lb = document.getElementById('lightbox');
+        lb.addEventListener('touchstart', (e) => { tsX = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].clientX - tsX;
+          if (Math.abs(dx) > 50) lightboxNav(dx < 0 ? 1 : -1);
+        });
+      })();
+
+      // ─── NAVBAR SCROLL ───
+      let lastScroll = 0;
+      const nav = document.querySelector("nav");
+      window.addEventListener("scroll", () => {
+        const cur = window.scrollY;
+        nav.style.transform =
+          cur > lastScroll && cur > 100 ? "translateY(-100%)" : "translateY(0)";
+        lastScroll = cur;
+      });
+
+      // ─── CARROUSEL TÉMOIGNAGES ───
+      (function () {
+        const track = document.getElementById("temoTrack");
+        const outer = document.getElementById("temoTrackOuter");
+        const dotsContainer = document.getElementById("temoDots");
+        const prevBtn = document.getElementById("temoPrev");
+        const nextBtn = document.getElementById("temoNext");
+        const cards = Array.from(track.children);
+        const total = cards.length;
+        let current = 0,
+          isDragging = false,
+          startX = 0,
+          dragDelta = 0;
+
+        function getVisible() {
+          const w = outer.offsetWidth;
+          if (w < 640) return 1;
+          if (w < 1000) return 2;
+          return 3;
+        }
+        function getMaxIndex() {
+          return Math.max(0, total - getVisible());
+        }
+        function buildDots() {
+          dotsContainer.innerHTML = "";
+          for (let i = 0; i <= getMaxIndex(); i++) {
+            const dot = document.createElement("button");
+            dot.className = "temo-dot" + (i === current ? " active" : "");
+            dot.setAttribute("aria-label", `Aller au témoignage ${i + 1}`);
+            dot.addEventListener("click", () => goTo(i));
+            dotsContainer.appendChild(dot);
+          }
+        }
+        function updateDots() {
+          dotsContainer
+            .querySelectorAll(".temo-dot")
+            .forEach((d, i) => d.classList.toggle("active", i === current));
+        }
+        function getCardWidth() {
+          const visible = getVisible(),
+            gap = 20;
+          return (outer.offsetWidth - gap * (visible - 1)) / visible;
+        }
+        function goTo(index) {
+          current = Math.max(0, Math.min(index, getMaxIndex()));
+          const offset = current * (getCardWidth() + 20);
+          track.style.transform = `translateX(-${offset}px)`;
+          track.style.transition =
+            "transform 0.45s cubic-bezier(0.25,0.46,0.45,0.94)";
+          updateDots();
+        }
+        function setCardSizes() {
+          const cardW = getCardWidth();
+          cards.forEach((c) => {
+            c.style.flex = `0 0 ${cardW}px`;
+          });
+        }
+        function init() {
+          setCardSizes();
+          buildDots();
+          goTo(current);
+        }
+
+        prevBtn.addEventListener("click", () => goTo(current - 1));
+        nextBtn.addEventListener("click", () => goTo(current + 1));
+
+        outer.addEventListener("mousedown", (e) => {
+          isDragging = true;
+          startX = e.clientX;
+          dragDelta = 0;
+          track.style.transition = "none";
+          outer.style.cursor = "grabbing";
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (!isDragging) return;
+          dragDelta = e.clientX - startX;
+          const base = current * (getCardWidth() + 20);
+          track.style.transform = `translateX(${-base + dragDelta}px)`;
+        });
+        window.addEventListener("mouseup", () => {
+          if (!isDragging) return;
+          isDragging = false;
+          outer.style.cursor = "grab";
+          if (dragDelta < -60) goTo(current + 1);
+          else if (dragDelta > 60) goTo(current - 1);
+          else goTo(current);
+        });
+        outer.addEventListener(
+          "touchstart",
+          (e) => {
+            startX = e.touches[0].clientX;
+            dragDelta = 0;
+            track.style.transition = "none";
+          },
+          { passive: true },
+        );
+        outer.addEventListener(
+          "touchmove",
+          (e) => {
+            dragDelta = e.touches[0].clientX - startX;
+            const base = current * (getCardWidth() + 20);
+            track.style.transform = `translateX(${-base + dragDelta}px)`;
+          },
+          { passive: true },
+        );
+        outer.addEventListener("touchend", () => {
+          if (dragDelta < -50) goTo(current + 1);
+          else if (dragDelta > 50) goTo(current - 1);
+          else goTo(current);
+        });
+
+        let resizeTimer;
+        window.addEventListener("resize", () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            const max = getMaxIndex();
+            if (current > max) current = max;
+            setCardSizes();
+            buildDots();
+            goTo(current);
+          }, 150);
+        });
+        init();
+      })();
+    </script>
+  </body>
+</html>
